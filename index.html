@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Iron Crown 0.90 • Železna dolina</title>
+<!doctype html><meta charset=utf-8><title>Iron Crown 0.91 • Železna dolina</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#172526;color:#eadaba;font:16px Georgia;overflow:hidden}canvas{width:100vw;height:100vh;cursor:grab}header,aside,footer,section,#note{position:fixed;background:linear-gradient(125deg,#263535fa,#101b20fa);border:1px solid #bc975a;box-shadow:0 4px 20px #0007,inset 0 0 0 4px #171716;padding:14px}header{top:0;width:100%;display:flex;align-items:center;justify-content:space-around;gap:9px;flex-wrap:wrap}aside{top:95px;right:14px;width:244px;max-height:calc(100vh - 190px);overflow:auto}footer{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}button{font:15px Georgia;color:#ffe4ac;background:linear-gradient(#514739,#33291f);border:1px solid #967846;padding:9px;cursor:pointer;margin:2px}button:hover,.on{background:#893f2d;border-color:#ffda85}aside button{width:97%;text-align:left}b,h2,h1{color:#ffda8c}h1{font-size:54px;letter-spacing:5px;margin:10px}h2{margin:5px 0 12px}small{color:#d1bf9c;font:13px/1.4 system-ui}section{top:48%;left:9%;width:430px;text-align:center;padding:32px;border:4px double #d3ac65}section button{width:95%;font-size:18px;margin:5px}#note{bottom:100px;left:16px;max-width:400px;pointer-events:none}hr{border:0;border-top:1px solid #886f49}p{line-height:1.45}
 canvas{background:#18261c}body:after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #17130759;z-index:0}header,aside,footer,section,#note{z-index:1;background:repeating-linear-gradient(90deg,#0000 0px,#ffffff04 2px,#0000 4px),linear-gradient(135deg,#302921fa,#181718fa);border:3px double #b59354}section{top:50%;transform:translateY(-50%);background:radial-gradient(ellipse at top,#593025,#211a18 70%)}h1{text-shadow:0 3px 1px #311407,0 5px 15px #000}button{background:linear-gradient(#58432d,#302319);box-shadow:inset 0 1px #dabb7755,0 2px 3px #0005}#note{z-index:3}header{font-size:14px;padding:8px;gap:6px}aside{width:260px}aside button{font-size:14px;padding:6px}header{font-size:13px;gap:5px}aside{top:110px;max-height:calc(100vh - 205px)}aside button.on small{color:#fff}body{color:#efdfbf;background:#11191b}#mini{position:fixed;width:clamp(115px,14vw,198px);height:auto;left:14px;bottom:78px;z-index:2;cursor:crosshair;border:5px ridge #a68352;box-shadow:0 2px 12px #131008}header,aside,footer,section,#note{border:4px ridge #9a7947;background:repeating-linear-gradient(4deg,#231a1540 0 3px,#0002 4px 6px),linear-gradient(135deg,#43352a,#211e1d 62%,#342619);box-shadow:0 5px 16px #100a08a0,inset 0 0 0 2px #1a110b}header{justify-content:center;gap:clamp(6px,1.1vw,20px);padding:8px;font-size:14px;line-height:1.4}header b{color:#ffe196}aside{width:268px;top:83px;max-height:calc(100vh - 166px);scrollbar-width:thin;scrollbar-color:#876438 #281d16}h2{letter-spacing:.7px;text-shadow:1px 2px #160f0b}button,select{background:linear-gradient(#514438,#2a231c);font:14px Georgia;color:#ffe4b9;border:1px solid #97744a;box-shadow:inset 0 1px #e1c28855;padding:8px}button:hover,.on{background:linear-gradient(#973e29,#542717);color:#fff3bf}footer{padding:7px;bottom:8px}footer button{padding:9px 12px}.cats,.settings,.row{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}.cats button,.settings select{flex:1;min-width:39%;text-align:center}.row{justify-content:space-between;border-bottom:1px solid #98663355;padding:3px}#portrait{display:block;width:100%;height:137px;cursor:default;background:radial-gradient(#736343,#161311);border:1px solid #886840}#note{bottom:78px;left:50%;transform:translateX(-50%)}section{max-height:96vh;overflow:auto}progress{accent-color:#abbe71;width:100%}small{color:#decbaa}select option{background:#282018} @media(max-width:1100px){header{font-size:12px;gap:6px}footer button{padding:7px 6px}aside{top:100px;width:238px;max-height:calc(100vh - 168px)}}@media(max-width:790px){footer{max-width:98vw;overflow:auto}section{width:min(90vw,400px);left:5vw}aside{width:212px}}
@@ -707,7 +707,11 @@ const tasks=[4,5,12,13,14]
 const xy=b=>[(b[0]-b[1])*60,(b[0]+b[1])*30]
 const point=(b,x,y)=>{let [u,w]=xy(b);return [u+x,w+y]}
 const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*Math.max(0,Math.min(1,f)))
-const door=b=>point(b,b[2]==5?-20:b[2]==4?0:-6,b[2]==4?7:1)
+const door=b=>{
+ let frame=entry91(b)
+ if(frame)return point(b,(frame[0]+frame[1])/2,(frame[2]+frame[3])/2)
+ return b[2]===5?point(b,6,9):point(b,-6,1)
+}
 const dock=b=>point(b,28,21)
 const detail=new Image()
 detail.onload=()=>season=-1
@@ -5016,15 +5020,64 @@ function birds(list){
  for(let m of [-1,1])limb(x,y,x+m*5,y+h,1.2,'#352e24')
  }g.restore()}])
  }}
+// Local coordinates of each visible door: left and right jambs, sill heights,
+// panel height, arch rise, and whether the entrance has paired leaves.
+const cottages91=[
+ [5.5,12,-15,-16,15,0], // lower panels hidden behind the table
+ [9.6,16.6,0,-1.7,13,3.5],
+ [-6,6,8,8,20,0],
+ [21,26,3,1,16,4]
+]
+const portals91={
+ 1:[-2.5,9.5,4,-.2,13,2,1],
+ 4:[-8,-2,1,3,14,0],
+ 18:[9,18,-5.5,-7,22,0],
+ 19:[-3.5,3.5,-11,-12.8,18,0],
+ 22:[-6.8,6.8,7,7,17,6.5,1]
+}
+function entry91(b){
+ if(b[2]!==0)return portals91[b[2]]
+ return cottages91[Math.max(b[9]||0,Math.min(tier(),3))]
+}
+function swing91(b,x,y,[l,r,base,end,height,arch,pair]){
+ const width=r-l,mid=x+(l+r)/2,foot=y+(base+end)/2
+ const near=subjects.some(a=>Math.abs(a.x-mid)<width/2+6&&a.y>=foot-3&&a.y<foot+14)
+ let f=doorOpen.get(b)||0
+ if(!near&&!f)return
+ if(v)f+=((near?1:0)-f)*.19
+ if(f<.02){doorOpen.delete(b);return}
+ doorOpen.set(b,f)
+ g.save()
+ g.translate(x+l,y+base)
+ g.transform(1,(end-base)/width,0,1,0,0)
+ g.beginPath();g.moveTo(0,0);g.lineTo(0,-height)
+ if(arch)g.bezierCurveTo(0,-height-arch*4/3,width,-height-arch*4/3,width,-height)
+ else g.lineTo(width,-height)
+ g.lineTo(width,0);g.closePath();g.clip()
+ const light=g.createLinearGradient(0,-height,0,0)
+ light.addColorStop(0,'#130e0a');light.addColorStop(.7,'#29180d');light.addColorStop(1,'#563721')
+ g.fillStyle=light;g.fillRect(0,-height-arch,width,height+arch)
+ for(let i=0;i<(pair?2:1);i++){
+  g.save()
+  if(i){g.translate(width,0);g.scale(-1,1)}
+  const w=width/(pair?2:1),angle=f*1.4
+  g.transform(Math.cos(angle),-.32*Math.sin(angle),0,1,0,0)
+  for(let j=0;j<3;j++){
+   g.fillStyle=['#55321c','#734023','#64391e'][j]
+   g.fillRect(j*w/3,-height-arch,w/3+.05,height+arch)
+  }
+  g.fillStyle='#301e16'
+  for(let h of [.2,.79])g.fillRect(0,-height*h,w,.78)
+  g.fillStyle='#bf8d4c';g.fillRect(w-1.55,-height*.48,.82,1)
+  g.restore()
+ }
+ g.restore()
+}
 function doorstep(b){
  let [x,y]=xy(b),k=b[2],c=b[5]
  if(s.world.low||[3,40,55,59,73,77,82,83,85].includes(k))return
- let u=x+(k===5?-17:k===9?16:k===0?-9:0),h=y+6
- let open=subjects.some(a=>Math.abs(a.x-u)<15&&Math.abs(a.y-h)<13)
- let f=(doorOpen.get(b)||0);f+=((open?1:0)-f)*.19;doorOpen.set(b,f)
- if(f>.03&&[0,1,4,5,6,18,19,22,34,35].includes(k)){
- rect('#281c14',u-4,h-13,8,13);poly('#78401d',u-4,h-13,u+4-9*f,h-13+3*f,u+4-9*f,h+3*f,u-4,h)
- }
+ let frame=entry91(b)
+ if(frame&&!b[3])swing91(b,x,y,frame)
  if(k!==0&&k<23&&c?.stock>0&&k!==3){
  let u=x-31;oval('#5d3724',u,y+14,4,2);rect('#8f542f',u-4,y+5,8,9);oval('#cb9152',u,y+5,4,2);for(let h of [7,12])rect('#493a30',u-4,y+h,8,1)
  }
