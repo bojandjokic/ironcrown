@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Iron Crown 0.98 • Železna dolina</title>
+<!doctype html><meta charset=utf-8><title>Iron Crown 0.99 • Železna dolina</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#172526;color:#eadaba;font:16px Georgia;overflow:hidden}canvas{width:100vw;height:100vh;cursor:grab}header,aside,footer,section,#note{position:fixed;background:linear-gradient(125deg,#263535fa,#101b20fa);border:1px solid #bc975a;box-shadow:0 4px 20px #0007,inset 0 0 0 4px #171716;padding:14px}header{top:0;width:100%;display:flex;align-items:center;justify-content:space-around;gap:9px;flex-wrap:wrap}aside{top:95px;right:14px;width:244px;max-height:calc(100vh - 190px);overflow:auto}footer{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}button{font:15px Georgia;color:#ffe4ac;background:linear-gradient(#514739,#33291f);border:1px solid #967846;padding:9px;cursor:pointer;margin:2px}button:hover,.on{background:#893f2d;border-color:#ffda85}aside button{width:97%;text-align:left}b,h2,h1{color:#ffda8c}h1{font-size:54px;letter-spacing:5px;margin:10px}h2{margin:5px 0 12px}small{color:#d1bf9c;font:13px/1.4 system-ui}section{top:48%;left:9%;width:430px;text-align:center;padding:32px;border:4px double #d3ac65}section button{width:95%;font-size:18px;margin:5px}#note{bottom:100px;left:16px;max-width:400px;pointer-events:none}hr{border:0;border-top:1px solid #886f49}p{line-height:1.45}
 canvas{background:#18261c}body:after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #17130759;z-index:0}header,aside,footer,section,#note{z-index:1;background:repeating-linear-gradient(90deg,#0000 0px,#ffffff04 2px,#0000 4px),linear-gradient(135deg,#302921fa,#181718fa);border:3px double #b59354}section{top:50%;transform:translateY(-50%);background:radial-gradient(ellipse at top,#593025,#211a18 70%)}h1{text-shadow:0 3px 1px #311407,0 5px 15px #000}button{background:linear-gradient(#58432d,#302319);box-shadow:inset 0 1px #dabb7755,0 2px 3px #0005}#note{z-index:3}header{font-size:14px;padding:8px;gap:6px}aside{width:260px}aside button{font-size:14px;padding:6px}header{font-size:13px;gap:5px}aside{top:110px;max-height:calc(100vh - 205px)}aside button.on small{color:#fff}body{color:#efdfbf;background:#11191b}#mini{position:fixed;width:clamp(115px,14vw,198px);height:auto;left:14px;bottom:78px;z-index:2;cursor:crosshair;border:5px ridge #a68352;box-shadow:0 2px 12px #131008}header,aside,footer,section,#note{border:4px ridge #9a7947;background:repeating-linear-gradient(4deg,#231a1540 0 3px,#0002 4px 6px),linear-gradient(135deg,#43352a,#211e1d 62%,#342619);box-shadow:0 5px 16px #100a08a0,inset 0 0 0 2px #1a110b}header{justify-content:center;gap:clamp(6px,1.1vw,20px);padding:8px;font-size:14px;line-height:1.4}header b{color:#ffe196}aside{width:268px;top:83px;max-height:calc(100vh - 166px);scrollbar-width:thin;scrollbar-color:#876438 #281d16}h2{letter-spacing:.7px;text-shadow:1px 2px #160f0b}button,select{background:linear-gradient(#514438,#2a231c);font:14px Georgia;color:#ffe4b9;border:1px solid #97744a;box-shadow:inset 0 1px #e1c28855;padding:8px}button:hover,.on{background:linear-gradient(#973e29,#542717);color:#fff3bf}footer{padding:7px;bottom:8px}footer button{padding:9px 12px}.cats,.settings,.row{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}.cats button,.settings select{flex:1;min-width:39%;text-align:center}.row{justify-content:space-between;border-bottom:1px solid #98663355;padding:3px}#portrait{display:block;width:100%;height:137px;cursor:default;background:radial-gradient(#736343,#161311);border:1px solid #886840}#note{bottom:78px;left:50%;transform:translateX(-50%)}section{max-height:96vh;overflow:auto}progress{accent-color:#abbe71;width:100%}small{color:#decbaa}select option{background:#282018} @media(max-width:1100px){header{font-size:12px;gap:6px}footer button{padding:7px 6px}aside{top:100px;width:238px;max-height:calc(100vh - 168px)}}@media(max-width:790px){footer{max-width:98vw;overflow:auto}section{width:min(90vw,400px);left:5vw}aside{width:212px}}
@@ -336,7 +336,7 @@ for(let b of waiting)if(b!='wall'&&b[7]){s.army+=b[7];b[7]=0;retreat=true}
 if(retreat)territory()
 }
 function laborInfo(){
-let total=population(),free=Math.max(0,total-required)
+let total=population(),free=Math.max(0,total-required-reliefCount99())
 return '<b>Stanovnici '+total+' · Potrebno '+required+'</b><br>'+(waiting.size?'<small style="color:#ffae79">Nedostaje '+waiting.size+' · Izgradi kuću</small>':'<small>Slobodno · '+free+'</small>')+'<hr>'
 }
 function laborDetails(){
@@ -375,7 +375,7 @@ if(!v||s.battle||s.loss||!$('menu').hidden)return
 deliveryStep();catStep();s.footsteps=(s.footsteps||0)+v
 if(s.wall&&s.wall<129){s.wall=Math.min(129,s.wall+v);if(s.wall==129){workforce();say('Bedem završen · Odbrana '+def());ui()}}
 for(let b of s.build)if(b[3]>0&&inside(b)){
-if(deliver(b))continue;buildAudio(b);b[3]=Math.max(0,b[3]-v*(1+Math.min(3,Math.max(0,pop()-required))*.14)*((s.learn[3]&&s.r[31]?1.5:1)*(s.learn[9]?1.25:1)))
+if(deliver(b))continue;buildAudio(b);b[3]=Math.max(0,b[3]-v*(1+Math.min(3,Math.max(0,pop()-required-reliefCount99()))*.14)*((s.learn[3]&&s.r[31]?1.5:1)*(s.learn[9]?1.25:1)))
 if(!b[3]){villageFX(b,"finish");b[8]=++s.finished;workforce();say(N[b[2]]+(waiting.has(b)?' · Nema radnika. Izgradi kuću.':' · Gradnja završena.'));ui()}
 }}
 function limb(x,y,u,w,width,color){
@@ -393,7 +393,7 @@ if(job!=2&&hit>.6)for(let n=0;n<9;n++){
 let t=(hit-.6)*2.5;oval('rgba(244,216,171,'+(.5-t*.35)+')',x+dir*(19+(n-4)*t*2),y-3-t*(n%4+2)*2,1+t*2,1+t)}
 }
 function crew(f,p,top,k){
-if(pop()-required>1&&p>.1)builder(-8,23,1,f+4,1);let u=(f*.103)%2,walk=u<1?u:2-u
+if(pop()-required-reliefCount99()>1&&p>.1)builder(-8,23,1,f+4,1);let u=(f*.103)%2,walk=u<1?u:2-u
 for(let i=0;i<3;i++)cube(44-i*6,10+i*4)
 for(let i=0;i<3;i++){rect('#69391c',-49,6+i*3,20,3);rect('#c78e54',-49,6+i*3,20,1)}
 builder(-28,17,1,f,0)
@@ -3673,7 +3673,7 @@ function workDress(k){
 return ({0:4,1:17,2:2,3:3,4:4,5:5,6:43,7:18,8:18,9:18,11:3,12:12,13:13,14:14,15:15,16:16,17:17,18:22,19:3,20:2,21:4,22:18,23:17,24:42,25:4,26:3,27:43,28:5,29:15,30:43,31:4,32:42,33:22,34:9,35:43,36:43,37:5,38:9,39:12,40:3,41:16,42:17,43:15,44:16,45:22,46:42,47:2,48:4,49:15,50:5,51:43,52:16,53:2,54:9,55:3,56:43,57:16})[k]??4}
 function freeWalkers(){
 let busy=s.runs.filter(j=>localRun(j)&&j.cart!==2).length+s.build.filter(b=>b[3]>0).length
-return Math.max(0,pop()-required-busy-(s.cool.ill>s.day?2:0)-(s.surveyor?1:0)-(s.vehicle===2?1:0))}
+return Math.max(0,pop()-required-reliefCount99()-busy-(s.cool.ill>s.day?2:0)-(s.surveyor?1:0)-(s.vehicle===2?1:0))}
 function routeSize(path){
 let total=0
 for(let i=1;i<path.length;i++)total+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1])
@@ -4094,7 +4094,7 @@ if(p){p.job=b.slice(0,3);if(c.resident!==p.id)c.skill=p.xp||0;c.resident=p.id}}
 return a}
 function registry(){
 let w=s.world,people=peopleRoll()
-return B('Stanovnici · '+people.length,'s.world.showPeople=!s.world.showPeople;ui()')+(w.showPeople?people.map(p=>B(p.name+' · '+(year()-p.born)+' god.<br><small>Dom '+p.home.join(', ')+' · '+(year()-p.born>=65?'Penzija':p.job?jobs[p.job[2]]:'Slobodan')+' · '+name98(mind98(p).state)+'</small>','followCitizen('+p.id+')')).join(''):'')+royalPanel()}
+return B('Stanovnici · '+people.length,'s.world.showPeople=!s.world.showPeople;ui()')+(w.showPeople?people.map(p=>B(p.name+' · '+(year()-p.born)+' god.<br><small>Dom '+p.home.join(', ')+' · '+(year()-p.born>=65?'Penzija':p.cover99?coverLabel99(p):p.job?jobs[p.job[2]]:'Slobodan')+' · '+name98(mind98(p).state)+'</small>','followCitizen('+p.id+')')).join(''):'')+royalPanel()}
 function royalWedding(){if(!s.world.wedding&&price({5:40,42:2})){crown().spouse=["Anđela","Stefan","Milica","Marko"][s.line%4];s.world.wedding=true;s.rel=Math.min(100,s.rel+20);s.world.feast={kind:0,end:s.day+7};ui()}}
 function saveSlot(i,read){
 try{let key='crownSlot'+i
@@ -4251,12 +4251,59 @@ function step98(p,b,m,now,home,emergency){
  if(top.reason==='drink'&&path.length>4)path=[dock(base),dock(base)]
  pause98(m,top.reason,path,top.time,now)
 }
+function reliefCount99(){return s?.world?.people?.reduce((n,p)=>n+Number(!!p.cover99),0)||0}
+function replacement99(b){
+ let worker=staff98.get(b)
+ return worker?.cover99&&worker.cover99.owner===b[5]?.resident&&worker.cover99.key===cell98(b)?worker:null
+}
+function coverLabel99(p){
+ let info=p.cover99
+ if(info)return L('Zamena za ','Covering for ')+info.name+' · '+localText(jobs[info.kind])
+ let peer=s.world.people.find(a=>a.cover99?.owner===p.id)
+ return peer?L('Menja me ','Covered by ')+peer.name:''
+}
+function assignRelief99(people,claimed,burning){
+ let existing=new Map(),pool=[],posts=[]
+ for(let p of people){
+ let old=p.cover99
+ if(old){existing.set(old.key,p);delete p.cover99}
+ if(!p.job&&!claimed.has(p.id)&&!p.mind98?.trip&&!p.mind98?.away&&year()-p.born<65&&mind98(p).health>=40)pool.push(p)
+ }
+ let slots=Math.max(0,pop()-required-claimed.size-s.build.filter(b=>b[3]>0).length-(s.cool.ill>s.day?2:0)-(s.surveyor?1:0)-(s.vehicle===2?1:0))
+ if(alarm98||s.storm||s.cool.revolt>s.day||!slots||!pool.length)return
+ for(let [b,owner] of staff98){
+ let m=owner.mind98
+ if(!b[2]||!m?.away||!m.trip||m.trip.reason==='safe'||burning.has(b)||!working(b))continue
+ posts.push([b,owner,existing.get(cell98(b))])
+ }
+ posts.sort((a,b)=>Number(!!b[2])-Number(!!a[2])||Number(!!b[0][11])-Number(!!a[0][11]))
+ for(let [b,owner,previous] of posts){
+ if(!slots||!pool.length)break
+ let index=pool.indexOf(previous)
+ if(index<0){
+ let best=Infinity
+ for(let i=0;i<pool.length;i++){
+ let p=pool[i],m=p.mind98,score=m.fatigue+near(p.home,b)*2+m.hunger*.25+m.thirst*.25
+ if(score<best){best=score;index=i}
+ }
+ }
+ let p=pool.splice(index,1)[0],m=p.mind98
+ p.cover99={owner:owner.id,name:owner.name,key:cell98(b),kind:b[2]}
+ staff98.set(b,p);slots--
+ change98(m,duty98(b))
+ if(b[2]===18){
+ let c=yard(b),u=c.p-(c.tour95?.out??Infinity)
+ change98(c.dog98??={},c.tour95?u< -6?'follow':u<0?'sniff':u<16?'flush':c.prey!=null?'retrieve':'follow':'rest')
+ }
+ }
+}
+
 function tick98(){
  const w=s.world,now=w.tick98=(w.tick98||0)+1
  alarm98=!!(s.encounter||w.raid||w.bear)
  if(s.encounter)change98(s.encounter,s.encounter.age<18?'approach':s.encounter.age<45?'combat':'retreat')
  if(w.bear)change98(w.bear,'alert')
- let people=w.people||peopleRoll(),build=new Map()
+ let people=(!w.people||w.people.length!==pop()||w.staffSize99!==s.build.length)?peopleRoll():w.people,build=new Map();w.staffSize99=s.build.length
  staff98.clear();sites98=new Map()
  for(let b of s.build){build.set(cell98(b),b);if(!b[3]&&!sites98.has(b[2])&&working(b))sites98.set(b[2],b)}
  let gate=gatesShut(),mapKey=[s.build.length,Object.keys(w.walls||{}).length,Object.keys(s.roads).length,gate,Math.floor(now/32)].join()
@@ -4270,7 +4317,7 @@ function tick98(){
  let p=jobless.find(a=>a.id===j.person98&&!claimed.has(a.id))
  if(p)claimed.add(p.id);else delete j.person98
  }
- for(let j of s.runs)if(j.person98==null){let p=jobless.find(a=>!claimed.has(a.id));if(!p)break;j.person98=p.id;claimed.add(p.id)}
+ for(let j of s.runs)if(j.person98==null){let p=jobless.find(a=>!a.cover99&&!claimed.has(a.id));if(!p)break;j.person98=p.id;claimed.add(p.id)}
  let loads=new Map(s.runs.map(j=>[j.person98,j]))
  const burning=new Set(Object.keys(s.fire).map(n=>s.build[n]))
  const cold=q()===3&&!s.r[12]&&!(s.cool.dress>s.day),ill=s.cool.ill>s.day
@@ -4283,7 +4330,7 @@ function tick98(){
  if((now+p.id)%4===0){
  let clamp=x=>Math.max(0,Math.min(100,x))
  m.hunger=clamp(m.hunger+1.43);m.thirst=clamp(m.thirst+1.71)
- m.fatigue=clamp(m.fatigue+(m.away?.36:b||load?1.4:.88))
+ m.fatigue=clamp(m.fatigue+(m.away?.36:b||load||p.cover99?1.4:.88))
  m.social=clamp(m.social+(b?.36:1.72));if(m.state==='sleep')m.social=clamp(m.social-3)
  m.cold=clamp(m.cold+(cold?1.6:-3))
  m.health=clamp(m.health+(ill&&p.id%3===0?-3:m.hunger>=99?-.65:1))
@@ -4291,6 +4338,7 @@ function tick98(){
  m.joy=clamp(s.mood-(m.hunger+m.fatigue+m.fear+m.cold+m.thirst)/16+(100-m.social)*.06)
  }
  if(load){if(load.age===0){m.thirst=15;if(food()>0)m.hunger=18;m.fatigue*=.75}change98(m,load.gateWait||load.yielding?'wait':load.qty?'carry':'load');continue}
+ if(!b&&p.cover99&&!m.trip){change98(m,'free');continue}
  if(b&&(!working(b)||!b[2]))b=null
  step98(p,b,m,now,home,alarm98||!!fire||!!s.storm)
  if(b?.[2]===18){
@@ -4298,6 +4346,7 @@ function tick98(){
  change98(dog,m.away?m.state:c.tour95?u< -6?'follow':u<0?'sniff':u<16?'flush':c.prey!=null?'retrieve':'follow':'rest')
  }
  }
+ assignRelief99(people,claimed,burning)
  wildlife98(now)
 }
 function wildlife98(now){
@@ -4333,11 +4382,13 @@ function walk98(list){
  for(let p of s.world.people||[]){
  let m=p.mind98,j=m?.trip
  if(!j)continue
+ let covered=s.world.people.some(a=>a.cover99?.owner===p.id)
  let age=j.age+fraction(),back=age>=j.time+j.stay,walk=age<j.time||back
  let f=walk?Math.max(0,Math.min(1,back?1-(age-j.time-j.stay)/j.time:age/j.time)):1
  // Ease in and out without changing the footfall distance.
  if(walk){const ramp=Math.min(.14,3/j.time),ease=u=>u<ramp?u*u/(2*ramp):u-ramp/2;f=f<.5?ease(f)/(1-ramp):1-ease(1-f)/(1-ramp)}
  let a=walkingPoint(j.path,f,back),[x,y]=a.p
+ if(covered&&!walk&&j.time===0){a.p=[x+15,y+5];x+=15;y+=5}
  if(!walk&&['sleep','safe','heal','warm'].includes(j.reason)){tracked.set(p.id,a.p);continue}
  if(offMap(x,y,90)){tracked.set(p.id,a.p);continue}
  let cell=Math.round(x/12)+','+Math.round(y/8),occupied=space98.get(cell)||0
@@ -4347,15 +4398,15 @@ function walk98(list){
  x+=m.offset||0
  let face=walk?a.face:(p.id%2?1:-1)
  forced98=p
- actor(list,[x,y],p.job?workDress(p.job[2]):p.id%2?43:4,j.cargo||0,face,1,0,walk?1:0,walk?a.heading:0,'',walk?0:j.reason==='rest'?.32:0,a.d)
+ actor(list,[x,y],p.job?workDress(p.job[2]):p.id%2?43:4,covered?0:j.cargo||0,face,1,0,walk?1:0,walk?a.heading:0,'',walk?0:j.reason==='rest'?.32:0,a.d)
  forced98=null
- if(j.dog)list.push([y+4,()=>hound(x+8,y+5,face,walk?Math.PI*2*a.d/16:null,!!j.cargo,walk&&j.reason==='safe')])
+ if(j.dog&&!covered)list.push([y+4,()=>hound(x+8,y+5,face,walk?Math.PI*2*a.d/16:null,!!j.cargo,walk&&j.reason==='safe')])
  }
 }
 function details98(p){
  let m=mind98(p),b=p.job&&s.build.find(a=>a[0]===p.job[0]&&a[1]===p.job[1]),dog=b?.[2]===18&&b[5]?.dog98
  let stats=[['hunger','Glad','Hunger'],['thirst','Žeđ','Thirst'],['fatigue','Umor','Fatigue'],['fear','Strah','Fear'],['cold','Hladnoća','Cold'],['health','Zdravlje','Health'],['social','Potreba za društvom','Social need'],['joy','Zadovoljstvo','Happiness']]
- return '<div style="clear:both;margin:8px 0"><b>'+name98(m.state)+'</b>'+(m.paused?' · '+L('Prekinuto','Paused')+' '+name98(m.paused):'')+(dog?'<br>🐕 '+name98(dog.state):'')+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:13px">'+stats.map(([id,sr,en])=>'<div>'+L(sr,en)+' '+Math.round(m[id])+'%<progress style="width:100%;height:7px;accent-color:'+((['health','joy'].includes(id)?m[id]<35:m[id]>70)?'#cf6643':'#86a861')+'" max="100" value="'+m[id]+'"></progress></div>').join('')+'</div>'
+ return '<div style="clear:both;margin:8px 0"><b>'+name98(m.state)+'</b>'+(coverLabel99(p)?'<br>♟ '+coverLabel99(p):'')+(m.paused?' · '+L('Prekinuto','Paused')+' '+name98(m.paused):'')+(dog?'<br>🐕 '+name98(dog.state):'')+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:13px">'+stats.map(([id,sr,en])=>'<div>'+L(sr,en)+' '+Math.round(m[id])+'%<progress style="width:100%;height:7px;accent-color:'+((['health','joy'].includes(id)?m[id]<35:m[id]>70)?'#cf6643':'#86a861')+'" max="100" value="'+m[id]+'"></progress></div>').join('')+'</div>'
 }
 
 function shiftAt(b){return absent98(b)}
@@ -4604,7 +4655,7 @@ function councilDay(){
  if(d%30==0){a.month=a.revenue;a.revenue=0}
  for(let b of s.build){
  let c=b[5];if(c?.port?.deal&&d>c.port.deal.due)c.port.deal=null;if(!working(b)||!c)continue
- if(c.resident!=null&&!b[4]&&b[2]){c.skill=Math.min(100,(c.skill||0)+1);let p=w.people.find(x=>x.id===c.resident);if(p)p.xp=c.skill}
+ if(replacement99(b)){let p=replacement99(b);p.xp=Math.min(100,(p.xp||0)+1)}else if(!absent98(b)&&c.resident!=null&&!b[4]&&b[2]){c.skill=Math.min(100,(c.skill||0)+1);let p=w.people.find(x=>x.id===c.resident);if(p)p.xp=c.skill}
 
  }
  for(let run of [...a.runs])if(d>=run.end){
@@ -5236,14 +5287,14 @@ function civicArt(k){
  return true
 }
 let followID=null,currentWorker=null,subjects=[],routesNow=[],lastStepSound=0,tracked=new Map(),tracks=[],lastScene,bridgeLift=0,peopleById=new Map(),social=[],nextWildSound=0
-function citizenAt(b){return b&&peopleById.get(b[5]?.resident)}
+function citizenAt(b){return b&&(replacement99(b)||peopleById.get(b[5]?.resident))}
 const bubbles97=[],heads97=[]
 function complaints97(p){
  const list=[]
  if(food()<=0)list.push(['bread',L('Nema hrane','No food')])
  if(s.cool.ill>s.day)list.push(['health',L('Bolest u selu','Illness in the village')])
  if(q()===3&&!s.r[12]&&!(s.cool.dress>s.day))list.push(['coat',L('Nema zimske odeće','No winter clothes')])
- if(p?.job&&commons().arrears>0)list.push(['pay',L('Neisplaćena plata','Unpaid wages')])
+ if((p?.job||p?.cover99)&&commons().arrears>0)list.push(['pay',L('Neisplaćena plata','Unpaid wages')])
  if(s.mood<55&&s.tax===2)list.push(['tax',L('Visok porez','High taxes')])
  if(s.mood<55&&s.cool.wolves>s.day)list.push(['wolf',L('Vukovi u blizini','Wolves nearby')])
  return list
@@ -5295,7 +5346,7 @@ function showNeeds97(){
 
 function actorID(pos,k,pace){
  let worker=forced98||citizenAt(currentWorker);if(!forced98&&worker?.mind98?.away)worker=null
- if(!worker&&[9,43,4].includes(k))worker=s.world.people?.find(p=>!p.job&&!p.mind98?.away&&!s.runs.some(j=>j.person98===p.id)&&!tracked.has(p.id))
+ if(!worker&&[9,43,4].includes(k))worker=s.world.people?.find(p=>!p.job&&!p.cover99&&!p.mind98?.away&&!s.runs.some(j=>j.person98===p.id)&&!tracked.has(p.id))
  if(!worker)return
  if(!tracked.has(worker.id))tracked.set(worker.id,pos)
  subjects.push({id:worker.id,x:pos[0],y:pos[1],k,moving:!!pace});return worker
@@ -5315,7 +5366,7 @@ function citizenCard(){
  let a=govt(),home=p.home.join(),family=s.world.people.filter(m=>m.id!==p.id&&m.home.join()===home).map(m=>m.name)
  let children=a.children.filter(m=>m.parents?.includes(p.name)).map(m=>m.name)
  let needs=complaints97(p).map(n=>n[1])
- return '<div class="icCard"><canvas id="icFace" width="130" height="130"></canvas><b>'+p.name+'</b> · '+(year()-p.born)+'<br>'+(p.job?localText(jobs[p.job[2]]):L('Slobodan','Idle'))+' · '+(p.xp>=40?L('Majstor','Master'):p.job?L('Radnik','Worker'):L('Meštanin','Commoner'))+'<br>XP '+(p.xp||0)+'<p>'+L('Domaćinstvo','Household')+' · '+home+'<br>'+family.concat(children).join(', ')+'</p>'+'<div id=life98>'+details98(p)+'</div>'+L('Potrebe','Needs')+' · '+(needs.join(', ')||'✓')+B(followID===p.id?L('Zaustavi praćenje','Stop following'):L('Prati kamerom','Follow with camera'),'toggleFollow('+p.id+')')+'</div>'
+ return '<div class="icCard"><canvas id="icFace" width="130" height="130"></canvas><b>'+p.name+'</b> · '+(year()-p.born)+'<br>'+(p.cover99?localText(jobs[p.cover99.kind]):p.job?localText(jobs[p.job[2]]):L('Slobodan','Idle'))+' · '+(p.xp>=40?L('Majstor','Master'):p.job||p.cover99?L('Radnik','Worker'):L('Meštanin','Commoner'))+'<br>XP '+(p.xp||0)+'<p>'+L('Domaćinstvo','Household')+' · '+home+'<br>'+family.concat(children).join(', ')+'</p>'+'<div id=life98>'+details98(p)+'</div>'+L('Potrebe','Needs')+' · '+(needs.join(', ')||'✓')+B(followID===p.id?L('Zaustavi praćenje','Stop following'):L('Prati kamerom','Follow with camera'),'toggleFollow('+p.id+')')+'</div>'
 }
 function animatePortrait(){
  let pad=$('icFace'),p=peopleById.get(s.world.selectedCitizen)
@@ -5347,6 +5398,7 @@ function civicTools(b,n){
  if(k===49)h+=B(L('Usoli do 4 porcije · 1 so','Salt up to 4 portions · 1 salt'),'if(!preserveMeal())say(L("Potrebni su so i meso ili višak hrane","Requires salt and meat or spare food"));ui()')
  if(k===80&&working(b))for(let i of [23,30])h+='<p>'+localText(R[i])+' · '+s.r[i]+'</p>'+B(L('Kupi','Buy')+' '+(i==30?10:6),'livestock('+i+',1)')+B(L('Prodaj','Sell')+' '+(i==30?8:4),'livestock('+i+',0)')
  if(k===84)h+='<p>'+L('Zatvorenici','Prisoners')+' · '+o.prison+'</p>'
+ if(replacement99(b))h+=B(L('Zamena · ','Relief · ')+replacement99(b).name,'followCitizen90('+replacement99(b).id+')')
  if(c.resident!=null)h+=B(L('Stanovnik','Resident'),'followCitizen90('+c.resident+')')
  return h+'</div>'
 }
@@ -5364,7 +5416,7 @@ window.addEventListener('keydown',e=>{
 },true)
 function sceneStart(){
  if(lastScene!==s){lastScene=s;followID=null;tracks=[];aim=null;nextWildSound=0;social=[];reflected.clear();flushed.clear();bridgeLift=0}
- if(!s.world.people)peopleRoll();if(s.world!==staff98.world){staff98.clear();staff98.world=s.world;for(let b of s.build){let p=s.world.people.find(p=>p.id===b[5]?.resident);if(p?.mind98)staff98.set(b,p)}}
+ if(!s.world.people)peopleRoll();if(s.world!==staff98.world){staff98.clear();staff98.world=s.world;for(let b of s.build){let p=s.world.people.find(p=>p.id===b[5]?.resident);let temp=s.world.people.find(t=>t.cover99?.owner===p?.id&&t.cover99&&t.cover99.key===cell98(b));if(p?.mind98)staff98.set(b,temp||p)}}
  peopleById=new Map(s.world.people.map(p=>[p.id,p]))
  if(tab===2&&$('life98')&&v&&performance.now()-(sceneStart.ui98||0)>450){let p=peopleById.get(s.world.selectedCitizen);if(p)$('life98').innerHTML=details98(p);sceneStart.ui98=performance.now()}
  if(followID!==null){
