@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Iron Crown 0.96 • Železna dolina</title>
+<!doctype html><meta charset=utf-8><title>Iron Crown 0.97 • Železna dolina</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#172526;color:#eadaba;font:16px Georgia;overflow:hidden}canvas{width:100vw;height:100vh;cursor:grab}header,aside,footer,section,#note{position:fixed;background:linear-gradient(125deg,#263535fa,#101b20fa);border:1px solid #bc975a;box-shadow:0 4px 20px #0007,inset 0 0 0 4px #171716;padding:14px}header{top:0;width:100%;display:flex;align-items:center;justify-content:space-around;gap:9px;flex-wrap:wrap}aside{top:95px;right:14px;width:244px;max-height:calc(100vh - 190px);overflow:auto}footer{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}button{font:15px Georgia;color:#ffe4ac;background:linear-gradient(#514739,#33291f);border:1px solid #967846;padding:9px;cursor:pointer;margin:2px}button:hover,.on{background:#893f2d;border-color:#ffda85}aside button{width:97%;text-align:left}b,h2,h1{color:#ffda8c}h1{font-size:54px;letter-spacing:5px;margin:10px}h2{margin:5px 0 12px}small{color:#d1bf9c;font:13px/1.4 system-ui}section{top:48%;left:9%;width:430px;text-align:center;padding:32px;border:4px double #d3ac65}section button{width:95%;font-size:18px;margin:5px}#note{bottom:100px;left:16px;max-width:400px;pointer-events:none}hr{border:0;border-top:1px solid #886f49}p{line-height:1.45}
 canvas{background:#18261c}body:after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #17130759;z-index:0}header,aside,footer,section,#note{z-index:1;background:repeating-linear-gradient(90deg,#0000 0px,#ffffff04 2px,#0000 4px),linear-gradient(135deg,#302921fa,#181718fa);border:3px double #b59354}section{top:50%;transform:translateY(-50%);background:radial-gradient(ellipse at top,#593025,#211a18 70%)}h1{text-shadow:0 3px 1px #311407,0 5px 15px #000}button{background:linear-gradient(#58432d,#302319);box-shadow:inset 0 1px #dabb7755,0 2px 3px #0005}#note{z-index:3}header{font-size:14px;padding:8px;gap:6px}aside{width:260px}aside button{font-size:14px;padding:6px}header{font-size:13px;gap:5px}aside{top:110px;max-height:calc(100vh - 205px)}aside button.on small{color:#fff}body{color:#efdfbf;background:#11191b}#mini{position:fixed;width:clamp(115px,14vw,198px);height:auto;left:14px;bottom:78px;z-index:2;cursor:crosshair;border:5px ridge #a68352;box-shadow:0 2px 12px #131008}header,aside,footer,section,#note{border:4px ridge #9a7947;background:repeating-linear-gradient(4deg,#231a1540 0 3px,#0002 4px 6px),linear-gradient(135deg,#43352a,#211e1d 62%,#342619);box-shadow:0 5px 16px #100a08a0,inset 0 0 0 2px #1a110b}header{justify-content:center;gap:clamp(6px,1.1vw,20px);padding:8px;font-size:14px;line-height:1.4}header b{color:#ffe196}aside{width:268px;top:83px;max-height:calc(100vh - 166px);scrollbar-width:thin;scrollbar-color:#876438 #281d16}h2{letter-spacing:.7px;text-shadow:1px 2px #160f0b}button,select{background:linear-gradient(#514438,#2a231c);font:14px Georgia;color:#ffe4b9;border:1px solid #97744a;box-shadow:inset 0 1px #e1c28855;padding:8px}button:hover,.on{background:linear-gradient(#973e29,#542717);color:#fff3bf}footer{padding:7px;bottom:8px}footer button{padding:9px 12px}.cats,.settings,.row{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}.cats button,.settings select{flex:1;min-width:39%;text-align:center}.row{justify-content:space-between;border-bottom:1px solid #98663355;padding:3px}#portrait{display:block;width:100%;height:137px;cursor:default;background:radial-gradient(#736343,#161311);border:1px solid #886840}#note{bottom:78px;left:50%;transform:translateX(-50%)}section{max-height:96vh;overflow:auto}progress{accent-color:#abbe71;width:100%}small{color:#decbaa}select option{background:#282018} @media(max-width:1100px){header{font-size:12px;gap:6px}footer button{padding:7px 6px}aside{top:100px;width:238px;max-height:calc(100vh - 168px)}}@media(max-width:790px){footer{max-width:98vw;overflow:auto}section{width:min(90vw,400px);left:5vw}aside{width:212px}}
@@ -380,7 +380,13 @@ if(!b[3]){villageFX(b,"finish");b[8]=++s.finished;workforce();say(N[b[2]]+(waiti
 }}
 function limb(x,y,u,w,width,color){
 g.save();g.translate(x,y);g.rotate(Math.atan2(w-y,u-x));rect(color,0,-width/2,Math.hypot(u-x,w-y),width);oval(color,0,0,width/2,width/2);g.restore()}
+function noteCrew97(x,y){
+ if(g.canvas!==c||!s?.world)return
+ let m=g.getTransform(),r=screenDensity()
+ heads97.push({x:(m.a*x+m.c*(y-35)+m.e)/r,y:(m.b*x+m.d*(y-35)+m.f)/r,p:{job:true}})
+}
 function builder(x,y,dir,f,job,walking=0,load=false){
+noteCrew97(x,y)
 let hit=Math.pow(.5-.5*Math.cos(f),2)
 townsman(x,y,job==1?2:42,dir,walking?strideAngle(Math.hypot(31,8)*(f*.103%1),42,load):null,load?21:0,job==2?'':'hammer',f)
 if(job!=2&&hit>.6)for(let n=0;n<9;n++){
@@ -1587,9 +1593,10 @@ g.save();g.translate(-4,sy+12);g.scale(q,q);shape(c,[[-7,-7],[0,-9,7,-7],[8,4,0,
 line(gold,-4,sy+6,-4,sy+18,1.8);line(gold,-9,sy+11,1,sy+11,1.6);oval(silver,-4,sy+11,2,2);g.restore()}
 }
 function actor(list,pos,k,carry,face,alpha=1,swing=0,pace=t,heading=0,job='',bend=0,meters=null){
-let [x,y]=pos;actorID(pos,k,pace);if(offMap(x,y))return
+let [x,y]=pos,p97=actorID(pos,k,pace);if(offMap(x,y))return
 list.push([y+3,()=>{g.save();g.globalAlpha=Math.max(0,Math.min(1,alpha))
 if(!carry&&!job&&pace&&[4,18,43,9].includes(k)&&darkness()>.28)job='torch';townsman(x,y,k,face,pace?(meters==null?pace*(carry?9.8:k==18?9.6:12.5)+k*1.43:strideAngle(meters,k,carry)):null,carry,job||(swing?(k==17?'axe':'sickle'):''),swing,Math.sin(heading)<-.35,bend,heading);personDetail(x,y,k,face,carry,pace,job)
+if(alpha>.55)heads97.push({x:x*z+innerWidth*.43+X,y:(y-35)*z+innerHeight*.53+Y,p:p97})
 g.restore()}])}
 let lastCycle=0
 function animateJob(b,list){
@@ -1642,7 +1649,7 @@ visibleForest(list);
 list.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]())
 lights(night);if(tab===7&&s.build[selected]&&sel<0)heading93(s.build[selected]);if(s.encounter?.dragon)raid();drawMini();if(hover&&sel>=0&&valid(hover)){g.save();g.globalAlpha=.64;let lot=[hover.i,hover.j,sel];lot[20]=pose93;poseArt93(lot,()=>building(lot));g.restore();heading93(lot)}
 if(s.storm){g.setTransform(screenDensity(),0,0,screenDensity(),0,0);rect('#12274055',0,0,innerWidth,innerHeight);for(let i=0;i<(s.world.low?85:350);i++)rect('#ffffff77',(i*293+t*70)%innerWidth,(i*43+t*420)%innerHeight,2,q()==3?3:10)}
-framePop=0;requestAnimationFrame(frame)}
+showNeeds97();framePop=0;requestAnimationFrame(frame)}
 function mountainStone(p){return p.peak&&!p.ore&&!p.vein&&s.mod[[p.i,p.j]]!==0}
 function valid(p){return p&&(sel!==81||shore(p))&&!s.world.walls[[p.i,p.j]]&&(sel!=48||shore(p))&&(sel<56||sel>=58||tier()==5)&&(sel!=58||!p.vein&&riverAt(p))&&(![65,67].includes(sel)||shore(p))&&(!p.peak||sel==2&&mountainStone(p))&&!p.site&&p.k!='wood'&&p.k!='river'&&owns(p.i,p.j)&&(ore[sel]?p.ore==sel||sel==2&&mountainStone(p):!p.ore)&&(![17,18].includes(sel)||woods(p))&&(sel!=19||shore(p))&&!s.build.some(b=>b[0]==p.i&&b[1]==p.j)}
 function locate(e){let x=(e.clientX-innerWidth*.43-X)/z/120,y=(e.clientY-innerHeight*.53-Y)/z/60;return tiles.find(p=>p.i==Math.round(x+y)&&p.j==Math.round(y-x))}
@@ -1650,6 +1657,8 @@ c.onpointerdown=e=>{drag=[e.clientX-X,e.clientY-Y,e.clientX,e.clientY];c.setPoin
 c.onpointermove=e=>{if(drag){if(Math.abs(X-e.clientX+drag[0])>4||Math.abs(Y-e.clientY+drag[1])>4)followID=null;X=e.clientX-drag[0];Y=e.clientY-drag[1]}hover=locate(e)}
 c.onpointerup=e=>{let d=drag;drag=null;if(!d||Math.hypot(e.clientX-d[2],e.clientY-d[3])>5||!$('menu').hidden)return
 if(sel<0&&!tool){
+ let bubble=bubbles97.find(b=>Math.hypot(e.clientX-b.x,e.clientY-b.y)<b.r)
+ if(bubble){if(bubble.p?.id!=null)followCitizen90(bubble.p.id);say(bubble.label);return}
  let hit=subjects.find(a=>Math.abs((a.x*z+innerWidth*.43+X)-e.clientX)<10*z&&Math.abs(((a.y-16)*z+innerHeight*.53+Y)-e.clientY)<18*z)
  if(hit){followCitizen90(hit.id);return}
 }
@@ -3709,7 +3718,7 @@ function haulCart(list,path,f,bill,stopped=false,reverse=false,turn=0){
  let [x,y]=a.p
  list.push([Math.max(y,y-12*Math.sin(H))+3,()=>drawTrolley(x,y,H,d,phase,bill)])
 }
-function drawTrolley(x,y,H,d,phase,bill){
+function drawTrolley(x,y,H,d,phase,bill){noteCrew97(x,y)
  const C=Math.cos(H),S=Math.sin(H),dir=C< -1e-6?-1:1
  const P=(u,v,h)=>[x+C*u-S*v,y+.5*(S*u+C*v)-h]
  const stroke=(p,q,w,c)=>limb(...p,...q,w,c)
@@ -5002,12 +5011,68 @@ function civicArt(k){
 }
 let followID=null,currentWorker=null,subjects=[],routesNow=[],lastStepSound=0,tracked=new Map(),tracks=[],lastScene,bridgeLift=0,peopleById=new Map(),social=[],nextWildSound=0
 function citizenAt(b){return b&&peopleById.get(b[5]?.resident)}
+const bubbles97=[],heads97=[]
+function complaints97(p){
+ const list=[]
+ if(food()<=0)list.push(['bread',L('Nema hrane','No food')])
+ if(s.cool.ill>s.day)list.push(['health',L('Bolest u selu','Illness in the village')])
+ if(q()===3&&!s.r[12]&&!(s.cool.dress>s.day))list.push(['coat',L('Nema zimske odeće','No winter clothes')])
+ if(p?.job&&commons().arrears>0)list.push(['pay',L('Neisplaćena plata','Unpaid wages')])
+ if(s.mood<55&&s.tax===2)list.push(['tax',L('Visok porez','High taxes')])
+ if(s.mood<55&&s.cool.wolves>s.day)list.push(['wolf',L('Vukovi u blizini','Wolves nearby')])
+ return list
+}
+function speech97(icon){
+ const ink='#422819'
+ g.lineJoin='round';g.lineCap='round'
+ function paint(col,stroke=ink,w=1.1){g.fillStyle=col;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.stroke()}}
+ function dot(x,y,a,b,col,stroke=null){g.beginPath();g.ellipse(x,y,a,b,0,0,Math.PI*2);paint(col,stroke)}
+ function shape(col,...v){g.beginPath();g.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)g.lineTo(v[i],v[i+1]);g.closePath();paint(col)}
+ function line(col,w,...v){g.beginPath();g.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)g.lineTo(v[i],v[i+1]);g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+ g.beginPath();g.moveTo(-6,10);g.bezierCurveTo(-23,6,-18,-12,0,-12);g.bezierCurveTo(22,-12,21,11,3,11);g.quadraticCurveTo(1,15,-4,17);g.quadraticCurveTo(-2,13,-3,11);g.closePath()
+ g.shadowColor='#1a110b88';g.shadowBlur=3;g.shadowOffsetY=2;paint('#fff5d5','#361f15',1.65);g.shadowBlur=g.shadowOffsetY=0;g.shadowColor='transparent'
+ if(icon==='bread'){
+ g.save();g.rotate(-.35);dot(0,0,10,5.7,'#bb561a',ink);dot(0,-1,9,4.3,'#ee9c35')
+ for(let x of [-5,0,5]){line('#96431b',2,x-1,-4,x+1,-.4);line('#ffe5a4',1,x,-4,x+2,-1)}g.restore()
+ }else if(icon==='health'){
+ shape('#bc3423',-2.7,-8,2.7,-8,2.7,-3,8,-3,8,3,2.7,3,2.7,8,-2.7,8,-2.7,3,-8,3,-8,-3,-2.7,-3)
+ }else if(icon==='coat'){
+ shape('#407497',-3,-7,-7,-5,-10,1,-6,3,-5,0,-5,7,5,7,5,0,6,3,10,1,7,-5,3,-7,0,-4)
+ line('#f9d38d',1.5,-3,-6,0,-3,3,-6);line(ink,1,-5,3,5,3)
+ }else if(icon==='wolf'){
+ shape('#737577',-10,-8,-3,-5,3,-5,10,-8,8,2,0,9,-8,2)
+ shape('#ddd4be',-5,1,0,3,5,1,0,8);dot(0,5,2,1.4,ink)
+ for(let d of [-1,1])line('#ffca57',1.6,d*5,-2,d*2,-.5)
+ }else{
+ dot(-2,0,7.5,7.5,'#eda529',ink);dot(-2,0,5.2,5.2,'#ffd866','#af631f')
+ line('#9f5217',1.5,-2,-3,-2,3)
+ if(icon==='tax'){line(ink,3,7,6,7,-5);shape('#c3441e',3,-3,7,-9,11,-3)}
+ else line('#ac2b18',3,-9,7,6,-7)
+ }
+}
+function showNeeds97(){
+ bubbles97.length=0
+ if(!heads97.length||document.body.classList.contains('film90'))return
+ const scale=Math.max(.78,Math.min(1.36,.62+z*.22)),ratio=screenDensity(),round=Math.floor(t/1.85)
+ g.save();g.setTransform(ratio,0,0,ratio,0,0)
+ for(let i=0;i<heads97.length;i++){
+ let h=heads97[(i+round)%heads97.length],p=h.p
+ let list=complaints97(p);if(!list.length)continue
+ let x=h.x,y=h.y-20*scale+Math.sin(t*3+(p?.id||0))*.85
+ if(x<0||x>innerWidth||y<10||y>innerHeight||bubbles97.some(b=>Math.abs(b.x-x)<34*scale&&Math.abs(b.y-y)<28*scale))continue
+ let [icon,label]=list[(round+(p?.id||0))%list.length]
+ bubbles97.push({x,y,p,label,r:scale*17})
+ g.save();g.translate(x,y);g.scale(scale,scale);speech97(icon);g.restore()
+ }
+ g.restore()
+}
+
 function actorID(pos,k,pace){
  let worker=citizenAt(currentWorker)
  if(!worker&&[9,43,4].includes(k))worker=s.world.people?.find(p=>!p.job&&!tracked.has(p.id))
  if(!worker)return
  if(!tracked.has(worker.id))tracked.set(worker.id,pos)
- subjects.push({id:worker.id,x:pos[0],y:pos[1],k,moving:!!pace})
+ subjects.push({id:worker.id,x:pos[0],y:pos[1],k,moving:!!pace});return worker
 }
 function followCitizen90(id){
  let p=peopleRoll().find(p=>p.id===id);if(!p)return
@@ -5023,7 +5088,7 @@ function citizenCard(){
  if(!p)return ''
  let a=govt(),home=p.home.join(),family=s.world.people.filter(m=>m.id!==p.id&&m.home.join()===home).map(m=>m.name)
  let children=a.children.filter(m=>m.parents?.includes(p.name)).map(m=>m.name)
- let needs=[!food()?L('Hrana','Food'):'',q()==3&&!s.r[12]&&!(s.cool.dress>s.day)?L('Odeća','Clothing'):'',commons().arrears&&p.job?L('Plata','Wages'):'',s.cool.ill>s.day?L('Lečenje','Medicine'):''].filter(Boolean)
+ let needs=complaints97(p).map(n=>n[1])
  return '<div class="icCard"><canvas id="icFace" width="130" height="130"></canvas><b>'+p.name+'</b> · '+(year()-p.born)+'<br>'+(p.job?localText(jobs[p.job[2]]):L('Slobodan','Idle'))+' · '+(p.xp>=40?L('Majstor','Master'):p.job?L('Radnik','Worker'):L('Meštanin','Commoner'))+'<br>XP '+(p.xp||0)+'<p>'+L('Domaćinstvo','Household')+' · '+home+'<br>'+family.concat(children).join(', ')+'</p>'+L('Potrebe','Needs')+' · '+(needs.join(', ')||'✓')+B(followID===p.id?L('Zaustavi praćenje','Stop following'):L('Prati kamerom','Follow with camera'),'toggleFollow('+p.id+')')+'</div>'
 }
 function animatePortrait(){
@@ -5082,7 +5147,7 @@ function sceneStart(){
  let [u,w]=tracked.get(followID)||point(p.job||p.home,0,10)
  X+=(-u*z-X)*.18;Y+=(-w*z-Y)*.18
  }}
- subjects=[];tracked.clear();currentWorker=null;routesNow=[]
+ heads97.length=0;subjects=[];tracked.clear();currentWorker=null;routesNow=[]
 }
 function worldLife(list,night){
  let o=commons(),snow=q()===3,wet=o.wet>s.day&&!snow
