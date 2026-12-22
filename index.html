@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Iron Crown 0.94 • Železna dolina</title>
+<!doctype html><meta charset=utf-8><title>Iron Crown 0.96 • Železna dolina</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#172526;color:#eadaba;font:16px Georgia;overflow:hidden}canvas{width:100vw;height:100vh;cursor:grab}header,aside,footer,section,#note{position:fixed;background:linear-gradient(125deg,#263535fa,#101b20fa);border:1px solid #bc975a;box-shadow:0 4px 20px #0007,inset 0 0 0 4px #171716;padding:14px}header{top:0;width:100%;display:flex;align-items:center;justify-content:space-around;gap:9px;flex-wrap:wrap}aside{top:95px;right:14px;width:244px;max-height:calc(100vh - 190px);overflow:auto}footer{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}button{font:15px Georgia;color:#ffe4ac;background:linear-gradient(#514739,#33291f);border:1px solid #967846;padding:9px;cursor:pointer;margin:2px}button:hover,.on{background:#893f2d;border-color:#ffda85}aside button{width:97%;text-align:left}b,h2,h1{color:#ffda8c}h1{font-size:54px;letter-spacing:5px;margin:10px}h2{margin:5px 0 12px}small{color:#d1bf9c;font:13px/1.4 system-ui}section{top:48%;left:9%;width:430px;text-align:center;padding:32px;border:4px double #d3ac65}section button{width:95%;font-size:18px;margin:5px}#note{bottom:100px;left:16px;max-width:400px;pointer-events:none}hr{border:0;border-top:1px solid #886f49}p{line-height:1.45}
 canvas{background:#18261c}body:after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #17130759;z-index:0}header,aside,footer,section,#note{z-index:1;background:repeating-linear-gradient(90deg,#0000 0px,#ffffff04 2px,#0000 4px),linear-gradient(135deg,#302921fa,#181718fa);border:3px double #b59354}section{top:50%;transform:translateY(-50%);background:radial-gradient(ellipse at top,#593025,#211a18 70%)}h1{text-shadow:0 3px 1px #311407,0 5px 15px #000}button{background:linear-gradient(#58432d,#302319);box-shadow:inset 0 1px #dabb7755,0 2px 3px #0005}#note{z-index:3}header{font-size:14px;padding:8px;gap:6px}aside{width:260px}aside button{font-size:14px;padding:6px}header{font-size:13px;gap:5px}aside{top:110px;max-height:calc(100vh - 205px)}aside button.on small{color:#fff}body{color:#efdfbf;background:#11191b}#mini{position:fixed;width:clamp(115px,14vw,198px);height:auto;left:14px;bottom:78px;z-index:2;cursor:crosshair;border:5px ridge #a68352;box-shadow:0 2px 12px #131008}header,aside,footer,section,#note{border:4px ridge #9a7947;background:repeating-linear-gradient(4deg,#231a1540 0 3px,#0002 4px 6px),linear-gradient(135deg,#43352a,#211e1d 62%,#342619);box-shadow:0 5px 16px #100a08a0,inset 0 0 0 2px #1a110b}header{justify-content:center;gap:clamp(6px,1.1vw,20px);padding:8px;font-size:14px;line-height:1.4}header b{color:#ffe196}aside{width:268px;top:83px;max-height:calc(100vh - 166px);scrollbar-width:thin;scrollbar-color:#876438 #281d16}h2{letter-spacing:.7px;text-shadow:1px 2px #160f0b}button,select{background:linear-gradient(#514438,#2a231c);font:14px Georgia;color:#ffe4b9;border:1px solid #97744a;box-shadow:inset 0 1px #e1c28855;padding:8px}button:hover,.on{background:linear-gradient(#973e29,#542717);color:#fff3bf}footer{padding:7px;bottom:8px}footer button{padding:9px 12px}.cats,.settings,.row{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}.cats button,.settings select{flex:1;min-width:39%;text-align:center}.row{justify-content:space-between;border-bottom:1px solid #98663355;padding:3px}#portrait{display:block;width:100%;height:137px;cursor:default;background:radial-gradient(#736343,#161311);border:1px solid #886840}#note{bottom:78px;left:50%;transform:translateX(-50%)}section{max-height:96vh;overflow:auto}progress{accent-color:#abbe71;width:100%}small{color:#decbaa}select option{background:#282018} @media(max-width:1100px){header{font-size:12px;gap:6px}footer button{padding:7px 6px}aside{top:100px;width:238px;max-height:calc(100vh - 168px)}}@media(max-width:790px){footer{max-width:98vw;overflow:auto}section{width:min(90vw,400px);left:5vw}aside{width:212px}}
@@ -842,19 +842,54 @@ s.runs??=[]
 for(let b of s.build)if(lumber(b))assignTree(b)
 }
 const renewal=192
-function assignTree(b){
-if(!s.forest)s.forest={}
-if(b[6]){s.forest[b[6].join()]??=0;return}
-let busy=new Set(s.build.filter(a=>a[6]).map(a=>a[6].join()))
-let [x,y]=xy(b)
-let pool=tiles.filter(a=>a.k=='wood'&&!busy.has([a.i,a.j].join())&&!s.forest[[a.i,a.j].join()])
-pool.sort((a,d)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(d.x-x,d.y-y))
-if(!pool.length)return
-for(let a of pool.slice(0,7)){
-let id=[a.i,a.j].join()
-if(!(id in s.forest)){s.forest[id]=0;season=-1}}
-b[6]=[pool[0].i,pool[0].j]
+function expedition95(b,hunt){
+ const c=yard(b),w=s.world||{},block=new Set(s.build.filter(a=>a!==b&&a[3]!==-1).map(a=>a.slice(0,2).join()))
+ const land=new Map(),animals=new Map(),busy=new Set()
+ for(let a of s.build)if(a!==b&&a[3]!==-1)busy.add(hunt?a[5]?.prey:a[6]?.join())
+ if(hunt)s.gameAnimals.forEach((a,i)=>{if(!a.rest&&!busy.has(i))animals.set([a.x,a.y-19].join(),i)})
+ for(let p of tiles){
+ let id=[p.i,p.j].join()
+ if(!block.has(id)&&!p.peak&&(p.k!=='river'||s.roads?.[id])&&(!w.walls?.[id]||w.gates?.[id]))land.set(id,p)
+ }
+ let root={i:b[0],j:b[1],n:0},queue=[root],seen=new Set([b.slice(0,2).join()]),pool=[]
+ for(let a of queue)for(let [i,j] of [[a.i+1,a.j],[a.i,a.j+1],[a.i-1,a.j],[a.i,a.j-1]]){
+ let id=[i,j].join(),p=land.get(id)
+ if(!p||seen.has(id))continue
+ let node={i,j,n:a.n+1,prev:a,id,prey:animals.get([p.x,p.y].join())}
+ seen.add(id);queue.push(node)
+ if(p.k==='wood'&&(hunt||!busy.has(id)&&!s.forest[id]||b[6]?.join()===id))pool.push(node)
+ }
+ if(!pool.length)return null
+ if(hunt&&pool.some(n=>n.prey!=null))pool=pool.filter(n=>n.prey!=null)
+ let turn=(hunt?c.round:c.turn)||0,far=pool.at(-1).n
+ let goal=hunt?[3,far*.48,far*.84,far*.64][turn%4]:Math.min(far,pool[0].n+[0,3,1,6][turn%4])
+ let pick,best=Infinity
+ for(let n of pool){
+ if(!hunt&&b[6]?.join()===n.id){pick=n;break}
+ let angle=Math.atan2(n.j-b[1],n.i-b[0])
+ let score=Math.abs(n.n-goal)-(hunt?Math.min(6,far*.35):.48)*Math.cos(angle-turn*2.4-b[0])
+ if(!hunt&&turn%2)for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(land.get([n.i+i,n.j+j].join())?.k==='wood')score-=.23
+ if(score<best){best=score;pick=n}
+ }
+ let nodes=[],path=[offset93(b,0,hunt?16:12)]
+ for(let n=pick;n.prev;n=n.prev)nodes.unshift(n)
+ for(let n of nodes){
+ let [x,y]=xy([n.i,n.j]),dir=x>=path.at(-1)[0]?1:-1
+ path.push(n===pick?[x-dir*(hunt?39:25),y+(hunt?6:17)]:[x,y+5])
+ }
+ return {path,len:streetLength(path),target:[pick.i,pick.j],prey:pick.prey??null}
 }
+function assignTree(b){
+ s.forest??={}
+ let c=yard(b)
+ if(b[6]&&c.wood95)return
+ if(c.retry95>0){c.retry95--;return}
+ let tour=expedition95(b,false)
+ if(!tour){c.retry95=16;return}
+ b[6]=tour.target;c.wood95=tour
+ if(!(b[6].join() in s.forest)){s.forest[b[6].join()]=0;season=-1}
+}
+
 function woodSprite(){
  if(detail.naturalWidth)g.drawImage(detail,630,0,608,587,-36,-72,72,73)
  else {poly('#56361c',-5,0,-2,-5,0,-35,2,-5,5,0);oval('#447230',0,-43,23,31)}
@@ -1168,7 +1203,7 @@ let shift=c.turn||0;c.turn=shift+1
 let amount=Math.floor(total/group.length)+((index+shift)%group.length<total%group.length?1:0)
 put(b,amount)
 }
-if(c.p>=32){c.p=0;b[6]=null;assignTree(b)}
+if(c.p>=32){c.p=0;b[6]=null;delete c.wood95;assignTree(b)}
 continue}
 if(!tasks.includes(k))continue
 let c=yard(b),r=s.r
@@ -1243,7 +1278,7 @@ function footDuration(path,cart){
 function walkClock(b){
  let p=b[5]?.p||0
  if(p>=7&&p<16||p>=22||!b[6])return .5
- let base=offset93(b,0,12),[x,y]=point(b[6],0,14),length=streetLength([base,[x-(x>=base[0]?25:-25),y+3]])
+let length=b[5]?.wood95?.len||80
  return (p<7?7:6)/Math.max(14,Math.ceil(length/(p<7?4:3.3)))
 }
 function courierTime(j){
@@ -1277,7 +1312,7 @@ function messengers(list){
  }}
 function logging(b,list){
 if(!b[6])return
-let p=Math.min(31.99,(b[5]?.p||0)+fraction()*walkClock(b)),base=point(b,0,12),[x,y]=point(b[6],0,14),side=x>=base[0]?1:-1,stand=[x-side*25,y+3],dest=dock(b)
+let p=Math.min(31.99,(b[5]?.p||0)+fraction()*walkClock(b)),base=offset93(b,0,12),[x,y]=point(b[6],0,14),path=b[5].wood95?.path||[base,[x-25,y+3]],stand=path.at(-1),side=x>=stand[0]?1:-1,dest=dock(b)
 let fall=Math.min(1,Math.max(0,(p-12)/3)),chop=p>=7&&p<12
 list.push([y,()=>{
 g.save();g.translate(x,y);oval('#28201675',0,0,12,4);if(p>=12)cutBase()
@@ -1288,12 +1323,14 @@ if(p<16){
 g.restore()
 if(chop)for(let m=0;m<7;m++){let u=(p*2+m*.13)%1;rect('#f2bc69',x+side*u*(m-3)*4,y-8-11*Math.sin(u*3.14),2,2)}
 }])
-let pos=p<7?mix(base,stand,p/7):p<16?stand:p<22?mix(stand,base,(p-16)/6):p<26?base:p<30?mix(base,dest,(p-26)/4):mix(dest,base,(p-30)/2)
+let leg=p<7?walkingPoint(path,p/7):p>=16&&p<22?walkingPoint(path,1-(p-16)/6,true):null;let pos=leg?leg.p:p<16?stand:p<26?base:p<30?mix(base,dest,(p-26)/4):mix(dest,base,(p-30)/2)
 if(p>=22&&p<26){
 list.push([base[1]+1,()=>{for(let m=0;m<7;m++){let u=(p*.45+m/7)%1;oval('rgba(227,196,138,'+(.7-u*.7)+')',base[0]+u*19,base[1]-u*19,2+u*4,2+u*3)}}]);return}
-let from94=p<16?base:p<26?stand:p<30?base:dest,to94=p<16?stand:p<26?base:p<30?dest:base
-let dir94=Math.atan2(2*(to94[1]-from94[1]),to94[0]-from94[0])
-actor(list,pos,17,p>=16&&p<22?24:p>=26&&p<30?20:0,Math.cos(dir94)<0?-1:1,1,chop?(p-7)*Math.PI*.8:0,p>=7&&p<16?0:1,chop?0:dir94,chop?"axe":"",0,streetLength([p<16?base:p<26?stand:p<30?base:dest,pos]))
+// At the stump, face the trunk even if the trail doubled back.
+let atTree=p>=7&&p<16
+let heading=atTree?(side<0?Math.PI:0):leg?leg.heading:p<30?Math.atan2(2*(dest[1]-base[1]),dest[0]-base[0]):Math.atan2(2*(base[1]-dest[1]),base[0]-dest[0])
+let face=atTree?side:leg?leg.face:Math.cos(heading)<0?-1:1
+actor(list,pos,17,p>=16&&p<22?24:p>=26&&p<30?20:0,face,1,chop?(p-7)*Math.PI*.8:0,atTree?0:1,heading,chop?'axe':'',0,leg?leg.d:atTree?0:streetLength([p<30?base:dest,pos]))
 }
 
 function loadGoods(code,x,y){
@@ -1592,7 +1629,12 @@ oval('#d7fff880',p.x+Math.sin(a*23+p.y)*23+f*14,p.y+a*6-12,Math.sin(f*Math.PI)*7
 if(hover&&tool>=3)diamond('#f3ce747a',hover.x,hover.y,58);if(hover&&sel>=0)diamond(valid(hover)?'#d6ff8388':'#ef343488',hover.x,hover.y,59)
 g.save();g.font="italic 15px Georgia";g.fillStyle="#edf9ee";g.textAlign="center";g.fillText(english?"Lake":"Jezero", -120,-300);g.restore()
 let night=darkness(),list=[];roads(list);scenery(list);deposits();border();if(s.wall){list.push([-1,()=>wall(false)],[1,()=>wall(true)]);if(s.wall<129)list.push([35,()=>{for(let m of [-1,1])builder(43*m,25,-m,(s.wall+fraction())*.86+m,m>0?1:0)}])}
-s.build.forEach((b,n)=>{currentWorker=b;let [i,j,k]=b;if(offMap((i-j)*60,(i+j)*30,165))return;if(b[3]==-1){list.push([(i+j)*30,()=>ruins(b)]);return}list.push([(i+j)*30,()=>b[3]?site(b):poseArt93(b,()=>facade(b,night))]);if(!active(b)){stopped(b,list);return}if(b[3])return;if(!k||shiftAt(b))return;if(n&&posts[k]){banner(b,list);return}
+s.build.forEach((b,n)=>{currentWorker=b;let [i,j,k]=b;if(offMap((i-j)*60,(i+j)*30,165)){
+ if((k===18||lumber(b))&&working(b)&&!(s.cool.revolt>s.day)){
+ if(k===18)huntingView(b,list);else logging(b,list)
+ }
+ return
+}if(b[3]==-1){list.push([(i+j)*30,()=>ruins(b)]);return}list.push([(i+j)*30,()=>b[3]?site(b):poseArt93(b,()=>facade(b,night))]);if(!active(b)){stopped(b,list);return}if(b[3])return;if(!k||shiftAt(b))return;if(n&&posts[k]){banner(b,list);return}
 stack(b,list);if(s.cool.revolt>s.day||k==3&&(s.storm||q()==3||s.cool.drought>s.day&&!s.learn[0])||k==19&&q()==3&&shore({i,j})?.lake||[20,21].includes(k)&&b[4])return;if(k>=23){artisan(b,list);return}if(k==11||k>=18){outside(b,list);return}if(capacity[k]){mineMark(b,list);if(!reserve(b))return}if(k==2)stoneWorker(b,list);else if(k==3)harvesters(b,list);else if(lumber(b))logging(b,list);else if(tasks.includes(k))animateJob(b,list);else worker(b,n,list)})
 currentWorker=null;surveyArt(list);wildlife(list);youngTrees(list);messengers(list);currentWorker=null;worldLife(list,night);birds(list);
 if(s.encounter&&!s.encounter.dragon)raid(list)
@@ -2152,33 +2194,32 @@ function hound(x,y,dir,step,catching=false,run=false){
 }
 function huntingView(b,list){
  const c=yard(b),a=s.gameAnimals[c.prey]
- if(!a)return
- let p=Math.min(48,c.p+Math.min(1,fraction())),base=point(b,0,16),den=point(b,24,19)
- let target=c.track||wildPos(a,c.prey).slice(0,2),stand=mix(base,target,.57),hit=mix(base,target,.79)
- let dx=target[0]-base[0],dy=target[1]-base[1],len=Math.hypot(dx,dy)||1,dir=dx<0?-1:1
- let behind=[target[0]+dx/len*21,target[1]+dy/len*21],flank=[target[0]-dy/len*36,target[1]+dx/len*36]
- let hunter=p<20?mix(base,stand,p/20):mix(stand,base,(p-32)/16)
- let going=p<32,walking=p<20||!going
- actor(list,hunter,22,going?0:29,going?dir:-dir,1,0,walking?1:0,Math.atan2(2*dy,dx)+(going?0:Math.PI),walking?'':'archer',0,streetLength([going?base:stand,hunter]))
- let prey=mix(target,hit,(p-23)/9)
- if(p>=15&&p<32){
+ if(!c.tour95)return
+ let {path,out,home,target:tile95}=c.tour95,u=c.p+fraction()-out
+ let center=xy(tile95),stand=path.at(-1),target=c.track||center,hit=mix(stand,target,.46)
+ let dir=target[0]>=stand[0]?1:-1,flank=[center[0],center[1]+22],behind=[target[0]+dir*12,target[1]+5]
+ let returning=u>=16,walking=u<0||returning,f=returning?1-(u-16)/home:1+u/out
+ let hunter=walkingPoint(path,f,returning)
+ actor(list,hunter.p,22,returning&&a?29:0,walking?hunter.face:dir,1,0,walking?1:0,walking?hunter.heading:0,!walking&&a?'archer':'',0,hunter.d)
+ let p=20+u,prey=mix(target,hit,(u-7)/9)
+ if(a&&c.track&&!walking){
  let dist=streetLength([target,prey])
- list.push([prey[1],()=>{oval('#24170655',...prey,14,3);beast(a.kind,...prey,a.kind===1?43:37,-dir,dist/19,p>=23?1:0)}])
+ list.push([prey[1],()=>{oval('#24170655',...prey,14,3);beast(a.kind,...prey,a.kind===1?43:37,-dir,dist/19,u>=7?1:0)}])
  }
- if(!walking)list.push([stand[1]+2,()=>{
+ if(!walking&&a)list.push([stand[1]+2,()=>{
  let [u,w]=stand,u1=u+9*dir
  limb(u1,w-6,u1+5*dir,w-16,1.7,'#b68b4d');limb(u1+5*dir,w-16,u1,w-26,1.7,'#b68b4d');limb(u1,w-26,u1,w-6,.7,'#e4d2a4')
- if(p>=29){let tail=mix([u1,w-16],[hit[0],hit[1]-10],(p-29)/3);limb(...tail,tail[0]+dir*8,tail[1],1,'#ffebbc')}
+ if(p>=33){let tail=mix([u1,w-16],[hit[0],hit[1]-10],(p-33)/3);limb(...tail,tail[0]+dir*8,tail[1],1,'#ffebbc')}
  }])
- let lead=mix(base,stand,.68);lead[1]+=8
- let path=p<14?[den,lead]:p<20?[lead,flank]:p<23?[flank,behind]:p<33?[behind,hit]:[hit,den]
- let f=p<14?p/14:p<20?(p-14)/6:p<23?(p-20)/3:p<33?(p-23)/10:(p-33)/15
- let dog=mix(...path,f),distance=streetLength(path)*f
- list.push([dog[1]+1,()=>hound(...dog,path[1][0]<path[0][0]?-1:1,2*Math.PI*(distance/(p>=14&&p<33?28:16)+(p>=14?streetLength([den,lead])/16:0)+(p>=20?streetLength([lead,flank])/28:0)+(p>=23?streetLength([flank,behind])/28:0)+(p>=33?streetLength([behind,hit])/28:0)),p>=33,p>=14&&p<33)])
+ let trail=path.map(([x,y],i)=>i&&i<path.length-1?[x+6,y+6]:[x,y])
+ trail[0]=point(b,24,19)
+ if(returning&&a)trail[trail.length-1]=hit
+ let dog=walking?walkingPoint(trail,f,returning):walkingPoint(a?[stand,flank,behind,hit]:[stand,flank,center,stand],u/16)
+ list.push([dog.p[1]+1,()=>hound(...dog.p,dog.face,2*Math.PI*dog.d/(walking?16:28),!!a&&returning,!walking)])
 }
 
 function wildlife(list){
-const chased=new Set(s.build.filter(b=>b[2]===18&&b[5]?.p>=15&&working(b)&&!(s.cool.revolt>s.day)).map(b=>b[5].prey))
+const chased=new Set(s.build.filter(b=>b[2]===18&&b[5]?.track&&working(b)&&!(s.cool.revolt>s.day)).map(b=>b[5].prey))
 s.gameAnimals.forEach((a,n)=>{
 if(a.rest||chased.has(n))return
 let scale=$('menu').hidden?z:1.52,sx=innerWidth*($('menu').hidden?.43:.65)+X+a.x*scale,sy=innerHeight*.53+Y+a.y*scale,pad=scale*65;if(sx< -pad||sy< -pad||sx>innerWidth+pad||sy>innerHeight+pad)return
@@ -2186,21 +2227,29 @@ let [x,y,dir,phase,power]=wildPos(a,n),w=a.kind==1?43:37
 list.push([y,()=>{oval('#20190e6a',x,y,15,4);beast(a.kind,x,y,w,dir,phase,power)}])
 })}
 function hunting(b){
-let c=yard(b),[x,y]=xy(b)
-if(c.prey==null){
-let d=Infinity
-s.gameAnimals.forEach((a,i)=>{
-if(a.rest||s.build.some(h=>h[2]==18&&h[5]?.prey==i))return
-let r=Math.hypot(a.x-x,a.y-y)
-if(r<d&&r<240){d=r;c.prey=i}})
-c.p=0
+ let c=yard(b)
+ if(!c.tour95){
+ if(c.retry95>0){c.retry95--;return}
+ if(c.prey!=null&&c.p>=32&&s.gameAnimals[c.prey]){
+ put(b,s.gameAnimals[c.prey].kind===1?6:8);c.hides=(c.hides||0)+1
+ }
+ c.p=0;c.prey=null;delete c.track
+ let tour=expedition95(b,true)
+ if(!tour){b[4]='Čeka divljač u šumi';c.retry95=16;return}
+ c.tour95=tour;c.round=(c.round||0)+1;c.prey=tour.prey
+ tour.out=Math.max(12,Math.ceil(tour.len/4));tour.home=Math.max(12,Math.ceil(tour.len/3.5))
+ }
+ let {out,home}=c.tour95,a=s.gameAnimals[c.prey]
+ b[4]=a?(a.kind===1?'Jelen':'Divlja svinja'):L('Potraga za divljači','Tracking game')
+ c.p++
+ if(a&&c.p===out)c.track=wildPos(a,c.prey).slice(0,2)
+ if(a&&c.p===out+16)a.rest=home+145
+ if(c.p>=out+16+home){
+ if(a){put(b,a.kind===1?5:7);c.stock++;govt().output=(govt().output||0)+1;c.hides=(c.hides||0)+1}
+ delete c.track;delete c.tour95;c.prey=null;c.p=0;b[4]=''
+ }
 }
-if(c.prey==null){b[4]='Čeka divljač u šumi';return}
-let a=s.gameAnimals[c.prey];b[4]=a.kind==1?'Jelen':'Divlja svinja'
-if(++c.p===15)c.track=wildPos(a,c.prey).slice(0,2)
-if(c.p==32)a.rest=145
-if(c.p>=48){put(b,a.kind==1?5:7);c.stock++;govt().output=(govt().output||0)+1;delete c.track;c.hides=(c.hides||0)+1;c.p=0;c.prey=null}
-}
+
 function garrisons(){return s.build.filter((b,n)=>n&&posts[b[2]]&&inside(b)&&!b[3]&&b[7]===posts[b[2]][0])}
 function lookAt(e){z=Math.min(1.45,innerWidth/850,innerHeight/490);X=-e.x*z;Y=(65-e.y)*z;sel=-1}
 function beginEvent(dragon,breach=false){if(provDlg.open)provDlg.close();
@@ -3764,7 +3813,7 @@ if(k==0||k==18){
 let goal=(n%2||!dest.length)&&well?well:dest[n%dest.length]||well||s.build[0]
 let f=(age/(2*Math.max(50,streetLength(lane(b,goal))/3.45))+n*.14)%1
 if(k==0&&(!w.low||n%3==0)&&idle>0&&night<.3&&!s.storm&&!w.raid&&!s.encounter){idle--;goal=goal||s.build[0];travel(f<.5?b:goal,f<.5?goal:b,f*2%1,43,f>=.5&&goal==well?99:0)}
-let playChild=k==0&&night<.38&&idle>0&&!s.storm&&!w.raid&&!s.encounter;if(playChild)idle--;if(offMap(x,y,160))return;if(k==0&&(!w.low||n%4==0))villageCat(list,b);list.push([y+24,()=>{if(k==18&&(b[5]?.prey==null||!working(b)||s.cool.revolt>s.day))hound(x+24,y+19,1,null)
+let playChild=k==0&&night<.38&&idle>0&&!s.storm&&!w.raid&&!s.encounter;if(playChild)idle--;if(offMap(x,y,160))return;if(k==0&&(!w.low||n%4==0))villageCat(list,b);list.push([y+24,()=>{if(k==18&&(!b[5]?.tour95||!working(b)||s.cool.revolt>s.day))hound(x+24,y+19,1,null)
 if(playChild&&!w.low){
  let chase=t*2.6+n,side=Math.cos(chase)>0?1:-1
  yardHen(x+Math.sin(chase+.38)*23,y+22,n,2)
@@ -4064,7 +4113,7 @@ s.stage++;grant(5,30);eventLog(s.stage==12?'Kampanja završena!':quests[s.stage-
 }
 function followCitizen(id){followCitizen90(id)}
 function shiftAt(b){
-if(b[2]===18&&b[5]?.prey!=null)return null
+if(b[2]===18&&b[5]?.tour95||lumber(b)&&b[6])return null
 let c=b[5],p=c?.resident
 if(p==null||posts[b[2]]||b[2]==7||!working(b)||!b[2])return null
 let citizen=s.world.people?.find(a=>a.id===p)
