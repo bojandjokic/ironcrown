@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><title>Iron Crown 1.00 • Železna dolina</title>
+<!doctype html><meta charset=utf-8><title>Iron Crown 1.01 • Železna dolina</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#172526;color:#eadaba;font:16px Georgia;overflow:hidden}canvas{width:100vw;height:100vh;cursor:grab}header,aside,footer,section,#note{position:fixed;background:linear-gradient(125deg,#263535fa,#101b20fa);border:1px solid #bc975a;box-shadow:0 4px 20px #0007,inset 0 0 0 4px #171716;padding:14px}header{top:0;width:100%;display:flex;align-items:center;justify-content:space-around;gap:9px;flex-wrap:wrap}aside{top:95px;right:14px;width:244px;max-height:calc(100vh - 190px);overflow:auto}footer{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}button{font:15px Georgia;color:#ffe4ac;background:linear-gradient(#514739,#33291f);border:1px solid #967846;padding:9px;cursor:pointer;margin:2px}button:hover,.on{background:#893f2d;border-color:#ffda85}aside button{width:97%;text-align:left}b,h2,h1{color:#ffda8c}h1{font-size:54px;letter-spacing:5px;margin:10px}h2{margin:5px 0 12px}small{color:#d1bf9c;font:13px/1.4 system-ui}section{top:48%;left:9%;width:430px;text-align:center;padding:32px;border:4px double #d3ac65}section button{width:95%;font-size:18px;margin:5px}#note{bottom:100px;left:16px;max-width:400px;pointer-events:none}hr{border:0;border-top:1px solid #886f49}p{line-height:1.45}
 canvas{background:#18261c}body:after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #17130759;z-index:0}header,aside,footer,section,#note{z-index:1;background:repeating-linear-gradient(90deg,#0000 0px,#ffffff04 2px,#0000 4px),linear-gradient(135deg,#302921fa,#181718fa);border:3px double #b59354}section{top:50%;transform:translateY(-50%);background:radial-gradient(ellipse at top,#593025,#211a18 70%)}h1{text-shadow:0 3px 1px #311407,0 5px 15px #000}button{background:linear-gradient(#58432d,#302319);box-shadow:inset 0 1px #dabb7755,0 2px 3px #0005}#note{z-index:3}header{font-size:14px;padding:8px;gap:6px}aside{width:260px}aside button{font-size:14px;padding:6px}header{font-size:13px;gap:5px}aside{top:110px;max-height:calc(100vh - 205px)}aside button.on small{color:#fff}body{color:#efdfbf;background:#11191b}#mini{position:fixed;width:clamp(115px,14vw,198px);height:auto;left:14px;bottom:78px;z-index:2;cursor:crosshair;border:5px ridge #a68352;box-shadow:0 2px 12px #131008}header,aside,footer,section,#note{border:4px ridge #9a7947;background:repeating-linear-gradient(4deg,#231a1540 0 3px,#0002 4px 6px),linear-gradient(135deg,#43352a,#211e1d 62%,#342619);box-shadow:0 5px 16px #100a08a0,inset 0 0 0 2px #1a110b}header{justify-content:center;gap:clamp(6px,1.1vw,20px);padding:8px;font-size:14px;line-height:1.4}header b{color:#ffe196}aside{width:268px;top:83px;max-height:calc(100vh - 166px);scrollbar-width:thin;scrollbar-color:#876438 #281d16}h2{letter-spacing:.7px;text-shadow:1px 2px #160f0b}button,select{background:linear-gradient(#514438,#2a231c);font:14px Georgia;color:#ffe4b9;border:1px solid #97744a;box-shadow:inset 0 1px #e1c28855;padding:8px}button:hover,.on{background:linear-gradient(#973e29,#542717);color:#fff3bf}footer{padding:7px;bottom:8px}footer button{padding:9px 12px}.cats,.settings,.row{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}.cats button,.settings select{flex:1;min-width:39%;text-align:center}.row{justify-content:space-between;border-bottom:1px solid #98663355;padding:3px}#portrait{display:block;width:100%;height:137px;cursor:default;background:radial-gradient(#736343,#161311);border:1px solid #886840}#note{bottom:78px;left:50%;transform:translateX(-50%)}section{max-height:96vh;overflow:auto}progress{accent-color:#abbe71;width:100%}small{color:#decbaa}select option{background:#282018} @media(max-width:1100px){header{font-size:12px;gap:6px}footer button{padding:7px 6px}aside{top:100px;width:238px;max-height:calc(100vh - 168px)}}@media(max-width:790px){footer{max-width:98vw;overflow:auto}section{width:min(90vw,400px);left:5vw}aside{width:212px}}
@@ -317,7 +317,7 @@ for(let i=-13;i<=13;i++)for(let j=-13;j<=13;j++){
 let d=Math.max(Math.abs(i),Math.abs(j)),water=i==7||i==8||i==6&&j>4
 tiles.push({i,j,x:60*(i-j),y:30*(i+j),k:water&&j!=0?'river':!i||!j?'road':d>3&&rand()<(d>9?.66:.26)?'wood':'grass'})}
 tiles.sort((a,b)=>a.y-b.y)
-function reset(mode){s={mode,r:[43,4,0,0,60,0],day:0,army:0,rel:0,age:49,child:17,line:1,stage:0,storm:0,battle:null,loss:false,build:[[0,0,9]]};X=Y=0;z=1.25;sel=-1;tab=0}
+function reset(mode){s={mode,r:[43,4,0,0,90,0],day:0,army:0,rel:0,age:49,child:17,line:1,stage:0,storm:0,battle:null,loss:false,build:[[0,0,9]]};X=Y=0;z=1.25;sel=-1;tab=0}
 let waiting=new Set(),required=0
 let framePop=0;function population(){return framePop||Math.max(5,housing()-s.vacant)}
 function workforce(){
@@ -435,13 +435,18 @@ function tick(){
 if(s.loss||s.battle)return
 let r=s.r;s.day++;if(!s.encounter&&!s.world.bear&&s.day>=s.nextWild)beginEvent(s.day>220&&Math.random()<.38);if(s.storm)s.storm--
 if(s.day%20===1&&Math.random()<.42){s.storm=8;say('Nevreme usporava rad i zaustavlja žetvu.')}
+s.hungryDays=food()?0:(s.hungryDays||0)+1
 daily();newDay();kingdomDay();councilDay();civicDay();
 if(s.mode&&s.stage==3&&count(54)&&ateliers.slice(0,12).filter((_,i)=>count(42+i)).length>=3){s.stage++;grant(5,50);eventLog("IV · Cehovi doline · +50 zlata")}
 if(s.mode&&s.stage==4&&pop()>=71&&garrisons().length>=3&&def()>=12){s.stage++;eventLog("V · Zaštićeni grad. Otvori rečnu luku.")}
 if(s.day%4==0){
 industry(r)
 r[5]+=Math.floor(pop()/5*s.tax)+(s.rel>=60?3:0)
-eat(Math.ceil((pop()+troops())/10));if(r[4]<0){r[4]=0;if(s.army)s.army--;else r[5]=Math.max(0,r[5]-5);say('Glad! Vojska dezertira ili riznica plaća pomoć.')}
+let demand=(s.rationCarry||0)+pop()+troops(),due=Math.floor(demand/16)
+s.rationCarry=demand%16
+let served=Math.min(food(),due)
+eat(served)
+if(served<due){if(s.army)s.army--;else r[5]=Math.max(0,r[5]-5);say('Glad! Vojska dezertira ili riznica plaća pomoć.')}
 }
 if(s.day%80==0)royalYear()
 if(s.mode&&s.stage==0&&count(4)&&count(5)&&food()>=30){s.stage++;say('I • Hleb za dolinu — završeno! +30 zlata');r[5]+=30}
@@ -2446,7 +2451,7 @@ let radius=13,group=0,selected=-1,tool='',confirmDelete=false,extraMap,formation
 const cfg={size:13,diff:1}
 const levels=['Koliba','Drvena kuća','Kamena kuća','Gradska kuća']
 const homes=()=>s.build.filter(b=>!b[3]&&b[2]==0&&inside(b))
-const housing=()=>5+homes().reduce((n,b)=>n+[5,8,12,18][b[9]||0]+(b[18]||0),0)
+const housing=()=>8+homes().reduce((n,b)=>n+[5,8,12,18][b[9]||0]+(b[18]||0),0)
 const rankName=()=>tiers[tier()]
 const space=()=>120+80*count(34)+60*s.build.filter(b=>b[2]==58&&working(b)&&b[5]?.port?.store).length
 const working=b=>!!b&&!b[3]&&active(b)
@@ -2581,10 +2586,10 @@ if(count(37)&&(r[18]||r[20])){r[r[18]?18:20]--;s.cool.inn=d+10}
 for(let i of [22,24,27])if(r[i]&&!(i==24&&count(49)&&r[i]<=2)){let a=Math.min(r[i],3);r[i]-=a;grant(13,a)}
 if(r[12]){r[12]--;s.cool.dress=d+24}
 let diversity=[4,13,22,24,27].filter(i=>r[i]>0||s.stockLog[i]>d-20).length
-let happiness=46+(count(78)?7:0)+(count(77)&&(!food()||s.cool.ill>d)?5:0)+(commons().wage-1)*4-(s.day>30&&!s.r[12]&&!(s.cool.dress>d)?3:0)+(food()?5:-40)+diversity*4+(s.cool.dress>d?8:0)+(garrisons().length?6:0)+Math.min(9,homes().reduce((a,b)=>a+(b[9]||0)*2,0))+(count(36)?6:0)+(count(38)?6:0)+(s.cool.inn>d?8:0)-s.tax*8-(s.cool.ill>d?17:0)-(s.cool.wolves>d?6:0)
+let happiness=57+(count(78)?7:0)+(count(77)&&(!food()||s.cool.ill>d)?5:0)+(commons().wage-1)*4-(s.day>80&&!s.r[12]&&!(s.cool.dress>d)?3:0)+(food()?8:s.hungryDays<9?-6:-36)+diversity*4+(s.cool.dress>d?8:0)+(garrisons().length?6:0)+Math.min(9,homes().reduce((a,b)=>a+(b[9]||0)*2,0))+(count(36)?6:0)+(count(38)?6:0)+(s.cool.inn>d?8:0)-s.tax*8-(s.cool.ill>d?10:0)-(s.cool.wolves>d?6:0)
 s.mood=Math.max(0,Math.min(100,Math.round(.45*s.mood+.55*happiness)))
-if(s.mood>=66&&s.vacant){s.vacant--;eventLog('Doselila se porodica. Broj stanovnika raste.')}
-if(s.mood<30&&population()>5){s.vacant++;eventLog('Nezadovoljan stanovnik napušta naselje.')}
+if(food()&&s.mood>=55&&s.vacant){s.vacant--;eventLog('Doselila se porodica. Broj stanovnika raste.')}
+if(s.mood<30&&population()>5&&d%16===0&&(food()||s.hungryDays>=12)){s.vacant++;eventLog('Nezadovoljan stanovnik napušta naselje.')}
 if(s.mood<18){s.cool.revolt=d+5;r[5]=Math.max(0,r[5]-6);eventLog('Pobuna · radionice miruju pet dana.')}
 workforce()
 }
@@ -3603,7 +3608,7 @@ if(r[40]){r[40]--;s.mood=Math.min(100,s.mood+3)}
 if(count(56))s.mood=Math.min(100,s.mood+5)
 if(r[43]>=2&&r[1]<10){r[43]-=2;grant(1,3)}
 if(r[39]&&food()<pop()){let a=Math.min(6,r[39]);r[39]-=a;grant(13,a)}
-if(!food()&&pop()>5){s.vacant++;eventLog('Glad · stanovnik odlazi');workforce()}
+
 }
 if(s.cool.ill>d&&r[41]){r[41]--;s.cool.ill=d;eventLog('Lekovi su zaustavili epidemiju.');workforce()}
 if(d%40==12&&h.length){
@@ -4335,8 +4340,8 @@ function tick98(){
  let load=loads.get(p.id),fire=b&&burning.has(b)
  if((now+p.id)%4===0){
  let clamp=x=>Math.max(0,Math.min(100,x))
- m.hunger=clamp(m.hunger+1.43);m.thirst=clamp(m.thirst+1.71)
- m.fatigue=clamp(m.fatigue+(m.away?.36:b||load||p.cover99?1.4:.88))
+ m.hunger=clamp(m.hunger+1.15);m.thirst=clamp(m.thirst+1.38)
+ m.fatigue=clamp(m.fatigue+(m.away?.36:b||load||p.cover99?1.12:.88))
  m.social=clamp(m.social+(b?.36:1.72));if(m.state==='sleep')m.social=clamp(m.social-3)
  m.cold=clamp(m.cold+(cold?1.6:-3))
  m.health=clamp(m.health+(ill&&p.id%3===0?-3:m.hunger>=99?-.65:1))
@@ -5248,8 +5253,8 @@ function civicDay(){
  }
  if(d%5===0){
  for(let i of [13,24,21,4]){
- let excess=Math.max(0,r[i]-(i===4||i===13?10:2))
- let left=o['rot'+i]=(o['rot'+i]||0)+excess*(q()===3?.01:q()===1?.07:.04)*(count(75)?.25:1)
+ let excess=Math.max(0,r[i]-(i===4||i===13?24:2))
+ let left=o['rot'+i]=(o['rot'+i]||0)+excess*(i===4||i===13?.5:1)*(q()===3?.01:q()===1?.07:.04)*(count(75)?.25:1)
  let loss=Math.min(excess,Math.floor(left))
  r[i]-=loss;o.lost+=loss;o['rot'+i]=left%1
  }
