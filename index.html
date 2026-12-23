@@ -6557,10 +6557,18 @@ const chronicles120=[
 function realm120(){return s.world.book120??={history:[],annual:[],manure:0,arrows:0,profit:{},priority:0}}
 function mission120(i=s.stage){let m=chronicles120[i];return m?(i+1)+'. '+L(m[0],m[1])+' · '+L(m[2],m[3]):L('Kampanja završena','Campaign complete')}
 function begin120(i){
- close120();start(1,i)
+ close120()
+ // sledeca misija nastavlja isto naselje
+ let carry=s.mode&&s.world?.book120?.won&&i===s.stage+1
+ if(carry){
+  s.stage=i;let b=realm120()
+  for(let k of ['won','bread','sales','gold','loads','saved','repulsed','dragon','plague','blaze'])delete b[k]
+  if(tiles.some(p=>p.site==='camp'))delete b.camp
+  $('menu').hidden=true;v=1
+ }else start(1,i)
  let a=realm120();a.chapter=i
  if(i>1){s.r[0]+=Math.min(66,i*6);s.r[1]+=i*3;s.r[5]+=i*3}
- if(i===2)s.day=40
+ if(i===2)s.day=Math.max(s.day,40)
  if(i===3)s.r[30]=1
  if(i===4)s.r[4]+=15
  if(i===7)s.learn[1]=true
