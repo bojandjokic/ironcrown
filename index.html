@@ -664,7 +664,7 @@ return laborInfo()+'<small>Svaki završen objekat koristi jednog stanovnika. Ku�
 
 const count=k=>s.build.filter(b=>b[2]==k&&!b[3]&&inside(b)&&!b[10]&&!waiting.has(b)&&(!posts[k]||b==s.build[0]||b[7])).length,pop=population,def=()=>fortStrength()+count(56)+garrisons().reduce((a,b)=>a+(b[13]||[]).filter(n=>n>=4).length,0)+(count(22)+3*count(8)+8*count(9))*(s.wall>=129&&!waiting.has('wall')?2:1),year=()=>Math.floor(s.day/80),q=()=>Math.floor(s.day/20)%4
 function say(str){$('note').hidden=false;$('note').dataset.raw=str;$('note').innerHTML=localText(String(str));clearTimeout(msgTimer);msgTimer=setTimeout(()=>$('note').hidden=true,4400)}
-function start(m,chapter=0){if(m==2){try{s=JSON.parse(localStorage.ironCrown1);if(!s)throw Error()}catch{return say('Nema sačuvane igre.')}}else{reset(m);s.size=cfg.size;s.difficulty=cfg.diff;s.stage=chapter;s.mapSeed=m===1?41317+chapter*3389:1+Math.floor(Math.random()*1000000)}clock=0;setup();$('menu').hidden=true;syncScore();v=1;tab=s.battle?3:0;sel=-1;ui()}
+function start(m,chapter=0){if(m==2){return loadLocal()}else{reset(m);s.size=cfg.size;s.difficulty=cfg.diff;s.stage=chapter;s.mapSeed=m===1?41317+chapter*3389:1+Math.floor(Math.random()*1000000)}clock=0;setup();$('menu').hidden=true;syncScore();v=1;tab=s.battle?3:0;sel=-1;ui()}
 function showCrownMenu(){if(document.body.classList.contains("film90"))cinema90();tactics.hidden=true;
  v=0;$('menu').hidden=false;syncScore();$('note').hidden=true
  $('menu').innerHTML=`<div class="gate">
@@ -683,7 +683,26 @@ function showCrownMenu(){if(document.body.classList.contains("film90"))cinema90(
  audioLabel()
 }
 function resume(){$('menu').hidden=true;syncScore();v=1;ui()}
-function save(){try{localStorage.ironCrown1=JSON.stringify(s);say('Igra sačuvana u pregledaču.')}catch{say('Pregledač blokira čuvanje.')}}
+async function save(){
+ let data=JSON.stringify(s),ok=()=>say(L('Igra sačuvana na računaru.','Game saved to your computer.'))
+ try{localStorage.ironCrown1=data}catch{}
+ try{
+  if(window.ironFS){if(!ironFS.save(data))throw Error();return ok()}
+  let name='iron-crown-dan-'+s.day+'.json'
+  if(window.showSaveFilePicker){
+   let h=await showSaveFilePicker({id:'ironcrown',suggestedName:name,types:[{accept:{'application/json':['.json']}}]}),w=await h.createWritable()
+   await w.write(data);await w.close();return ok()
+  }
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+  say(L('Snimak je preuzet u folder za preuzimanja: ','Save downloaded to your Downloads folder: ')+name)
+ }catch(e){if(e.name!=='AbortError')say(L('Čuvanje nije uspelo.','Saving failed.'))}
+}
+function loadLocal(){
+ if(!window.ironFS)return fileGame()
+ let data=ironFS.load()
+ if(!data)return fileGame()
+ restoreState(data)
+}
 function food(){return s.r[4]+(s.r[13]||0)}
 function eat(n){let amount=Math.min(n,s.r[13]);s.r[13]-=amount;s.world.fish=Math.min(s.r[13],s.world.fish||0);s.r[4]-=n-amount}
 function pay(...a){if(a.some((n,i)=>n>(i==4?food():s.r[i]))){say('Nedovoljno resursa.');return false}a.forEach((n,i)=>i==4?eat(n):s.r[i]-=n);return true}
